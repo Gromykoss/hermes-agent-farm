@@ -38,11 +38,11 @@ produce passes an independent verification loop before it ships.
                           └───────────────────┘
 ```
 
-- **1 operator** — infrastructure, security audits, cross-profile fact-checking
-- **6 project profiles** — each owns one project end-to-end (content, crypto
-  signals, ops automation), isolated context, isolated credentials
-- **Junior node** — second operator on a separate machine, tasks come directly
-  from the human, reports are verified by the operator
+- **2 orchestrators, 8 agent profiles, 2 specialization tiers, geographically
+  distributed.** A senior orchestrator on a 24/7 VPS runs 5 agent profiles;
+  a junior orchestrator on a separate local machine runs 3 more. Coding agents
+  (Codex, Grok Build, Claude Code) are tools the orchestrators drive — not
+  agents themselves.
 
 ## Key mechanisms
 
@@ -73,6 +73,24 @@ Model routing by task class: cheap fast models for routine ops, stronger
 models for coding and review. Off-peak scheduling for heavy jobs. Result:
 ~9x reduction in LLM spend versus single-model baseline, with quality guarded
 by MoA instead of by model size.
+
+## What this demonstrates about long-horizon multi-agent systems
+
+Running agents unattended for months exposes problems you never see in a demo:
+
+- **Agent autonomy needs enforced gates, not vibes.** Every outbound action
+  (posting, sending, deploying) passes through code-enforced controls with
+  hard rules in scripts — prompts alone decay under model drift.
+- **Verification is a system, not a step.** Maker/checker MoA with a
+  REJECT-default catches hallucinated "done" states that self-reporting agents
+  reliably produce. A second model family is the reviewer, never the same one.
+- **Long-horizon failure modes are operational, not intellectual:** silent
+  context drift, credential rot, stale cron jobs that "succeed" without doing
+  work, agents blocking each other on shared resources. Surviving these is an
+  architecture problem — isolation, leases, retries, silent-by-default
+  monitoring — solved here repeatedly in production.
+- **Memory is infrastructure.** With 8 agents sharing one human, knowledge
+  lives in versioned stores with hygiene jobs — not in chat history.
 
 ## What is public
 
